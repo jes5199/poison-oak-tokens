@@ -71,11 +71,23 @@ Each size folder holds:
 - `renders/` — flat "what-prints" views of both faces plus 3D renders
   (top-down, perspective, angled, and the flipped back face)
 
-To rebuild an STL from source:
+To rebuild the STLs from source (needs OpenSCAD):
+
+```
+./build.sh           # rebuild all three STLs in place
+./build.sh --check   # rebuild to a temp dir; verify each matches the committed mesh
+```
+
+or one at a time, from its folder (the `.scad` reads the heightmaps beside it):
 
 ```
 cd 20mm && openscad -o coin_20mm_bead_L3b_deep.stl coin_20mm_bead_L3b_deep.scad
 ```
+
+`--check` compares the sorted facet set, not raw bytes: OpenSCAD 2021.01
+writes facets in a run-dependent order, so a byte-exact match is impossible
+even between two rebuilds on the same machine. The 40mm build needs roughly
+4 GB of RAM and about 18 minutes.
 
 ## Printing
 
